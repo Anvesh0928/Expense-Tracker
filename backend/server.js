@@ -16,6 +16,7 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/expenses', require('./routes/expenses'));
 app.use('/api/tasks', require('./routes/tasks'));
+app.use('/api/ai', require('./routes/ai')); // AI chat and insights
 
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' });
