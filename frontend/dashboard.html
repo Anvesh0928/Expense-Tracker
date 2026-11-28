@@ -6,7 +6,6 @@
     <title>Smart Tracker - Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
@@ -20,7 +19,6 @@
     </nav>
 
     <div class="container dashboard-grid">
-        <!-- Stats Section -->
         <div class="card stats-card">
             <h3>Overview</h3>
             <div class="stats-grid">
@@ -42,12 +40,52 @@
             </div>
         </div>
 
-        <!-- Expenses Section -->
+        <!-- AI Assistant: works separately from the normal tracker features. -->
+        <section class="card ai-card">
+            <div class="ai-heading">
+                <div>
+                    <h3>Smart Finance AI</h3>
+                    <p class="ai-subtitle">Ask questions about your own expense history.</p>
+                </div>
+                <span class="ai-label">AI Assistant</span>
+            </div>
+
+            <div class="ai-suggestions">
+                <button type="button" class="ai-suggestion" data-question="How much have I spent in each category?">Spending by category</button>
+                <button type="button" class="ai-suggestion" data-question="Give me practical ways to save money based on my expenses.">Saving suggestions</button>
+                <button type="button" class="ai-suggestion" data-question="What patterns do you notice in my recent expenses?">Spending patterns</button>
+            </div>
+
+            <div id="ai-chat-messages" class="ai-chat-messages" aria-live="polite">
+                <div class="ai-message ai-reply">Hi! Main aapke pichhle 6 months ke expenses ko samajhkar questions ka answer de sakta hoon. Kya jaan-na chahenge?</div>
+            </div>
+
+            <form id="ai-chat-form" class="ai-chat-form">
+                <input type="text" id="ai-chat-input" maxlength="1000" placeholder="Ask: Is month sabse zyada kharch kahan hua?" autocomplete="off" required>
+                <button type="submit" id="ai-send-button" class="btn primary-btn">Ask AI</button>
+            </form>
+            <p class="ai-note">AI answers can make mistakes. Please verify important financial decisions.</p>
+        </section>
+
+        <!-- AI-generated spending observations -->
+        <section class="card ai-insights-card">
+            <div class="ai-heading">
+                <div>
+                    <h3>AI Spending Insights</h3>
+                    <p class="ai-subtitle">A quick look at your recent spending.</p>
+                </div>
+                <button type="button" id="refresh-insights" class="btn secondary-btn">Refresh</button>
+            </div>
+            <div id="ai-insights-content" class="ai-insights-content">
+                Add expenses and select Refresh to get your first insights.
+            </div>
+        </section>
+
         <div class="card expense-card">
             <h3>Expenses</h3>
             <form id="expense-form" class="inline-form">
                 <input type="text" id="exp-title" placeholder="Description" required>
-                <input type="number" id="exp-amount" placeholder="Amount" required>
+                <input type="number" id="exp-amount" placeholder="Amount" min="0.01" step="0.01" required>
                 <select id="exp-category" required>
                     <option value="" disabled selected>Category</option>
                     <option value="Food">Food</option>
@@ -58,7 +96,7 @@
                 </select>
                 <button type="submit" class="btn primary-btn">Add</button>
             </form>
-            
+
             <div class="filter-section">
                 <input type="text" id="search-expense" placeholder="Search expenses...">
                 <select id="filter-category">
@@ -71,28 +109,22 @@
                 </select>
             </div>
 
-            <ul id="expense-list" class="item-list">
-                <!-- Expenses loaded here -->
-            </ul>
+            <ul id="expense-list" class="item-list"></ul>
         </div>
 
-        <!-- Tasks Section -->
         <div class="card tasks-card">
             <h3>Daily Tasks</h3>
             <form id="task-form" class="inline-form">
                 <input type="text" id="task-name" placeholder="New Task..." required>
                 <button type="submit" class="btn primary-btn">Add Task</button>
             </form>
-            
-            <ul id="task-list" class="item-list">
-                <!-- Tasks loaded here -->
-            </ul>
+            <ul id="task-list" class="item-list"></ul>
         </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="toast" class="toast hidden"></div>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/ai.js"></script>
 </body>
 </html>
