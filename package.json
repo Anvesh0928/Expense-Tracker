@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
-    "test": "node --check backend/server.js && node --check backend/utils/requireUser.js && node --check backend/routes/auth.js && node --check backend/routes/expenses.js && node --check backend/routes/tasks.js"
+    "test": "node --check backend/server.js && node --check backend/utils/requireUser.js && node --check backend/routes/auth.js && node --check backend/routes/expenses.js && node --check backend/routes/tasks.js && node --check backend/routes/ai.js && node --check frontend/js/ai.js"
   },
   "keywords": [],
   "author": "",
