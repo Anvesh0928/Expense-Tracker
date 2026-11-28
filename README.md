@@ -91,7 +91,7 @@ Required Environment Variables in **Vercel Project Settings -> Environment Varia
 
 - `MONGO_URI` — MongoDB Atlas connection string
 - `GEMINI_API_KEY` *(or `OPENAI_API_KEY`)* — Your Gemini or OpenAI API key (server-side only; never expose in frontend code)
-- `GEMINI_MODEL` / `OPENAI_MODEL` *(optional)* — Defaults to `gemini-3.0-flash` (for Gemini) or `gpt-4o-mini` (for OpenAI)
+- `GEMINI_MODEL` / `OPENAI_MODEL` *(optional)* — Defaults to `gemini-3.8-flash` (for Gemini) or `gpt-4o-mini` (for OpenAI)
 - `EMAIL_USER` / `EMAIL_PASS` *(optional, for password reset emails)*
 
 ## Existing Scripts
