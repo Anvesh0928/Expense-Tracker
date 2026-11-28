@@ -117,7 +117,7 @@ async function askAI(prompt) {
     const useGemini = Boolean(geminiKey) && (preferredProvider !== 'openai' || !openaiKey);
 
     if (useGemini) {
-        const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
+        const model = (process.env.GEMINI_MODEL || 'gemini-3.0-flash').trim();
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const data = await postAIRequest(
             'Gemini',
@@ -127,8 +127,7 @@ async function askAI(prompt) {
                 systemInstruction: { parts: [{ text: AI_INSTRUCTIONS }] },
                 contents: [{ role: 'user', parts: [{ text: prompt }] }],
                 generationConfig: {
-                    maxOutputTokens: 700,
-                    thinkingConfig: { thinkingBudget: 0 }
+                    maxOutputTokens: 1024
                 }
             }
         );
