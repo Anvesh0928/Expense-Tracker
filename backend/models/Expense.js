@@ -17,8 +17,8 @@ const ExpenseSchema = new mongoose.Schema({
     category: {
         type: String,
         required: true,
-        // Keep these values in sync with the category dropdown in dashboard.html.
-        enum: ['Food', 'Travel', 'Shopping', 'Bills', 'Others']
+        // New dropdown categories plus old values keep existing records compatible.
+        enum: ['Food', 'Travel', 'Shopping', 'Bills', 'Others', 'Transport', 'Utilities', 'Entertainment', 'Other']
     },
     date: {
         type: Date,
