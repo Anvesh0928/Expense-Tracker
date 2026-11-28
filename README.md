@@ -1,93 +1,92 @@
 # Smart Tracker
 
-A full-stack web app to track daily expenses and tasks. It supports user registration, login, expense tracking with categories, task management, and password resets via email. Everything is saved in MongoDB.
+A beginner-friendly full-stack expense and task tracker with an AI finance assistant.
 
 ## Features
 
-- User signup, login, and email password resets (6-digit code via Nodemailer)
-- Track expenses with categories (Food, Transport, Utilities, Entertainment, Other)
-- Task checklist (add, mark completed, delete)
-- Dashboard overview with stats and Chart.js category breakdown
-- Data isolated per user account
+- User signup, login and password reset by email
+- Expense tracking with categories: Food, Travel, Shopping, Bills and Others
+- Daily task checklist
+- Dashboard overview and Chart.js category chart
+- AI chat that answers questions using the signed-in user's recent expense data
+- AI spending observations and practical saving suggestions
+- Expense data is queried by the current user ID
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript (Vanilla), Chart.js
-- **Backend:** Node.js, Express 5, bcryptjs, Nodemailer
-- **Database:** MongoDB (Mongoose)
-
-## Application Workflow
-
-![Smart Tracker Workflow](./docs/smart-tracker-workflow.png)
-
-> Overview of the Smart Tracker architecture connecting the frontend, Express backend, Nodemailer email service, and MongoDB database.
+- **Frontend:** HTML, CSS and Vanilla JavaScript
+- **Backend:** Node.js and Express
+- **Database:** MongoDB and Mongoose
+- **AI:** OpenAI Responses API (called from the backend)
 
 ## Project Structure
 
 ```text
 smart-tracker/
 ├── backend/
-│   ├── models/ (User.js, Expense.js, Task.js)
-│   ├── routes/ (auth.js, expenses.js, tasks.js)
-│   ├── utils/  (mailer.js)
+│   ├── models/
+│   ├── routes/ (auth.js, expenses.js, tasks.js, ai.js)
+│   ├── utils/
 │   └── server.js
-├── docs/
-│   └── smart-tracker-workflow.png
 ├── frontend/
-│   ├── css/    (style.css)
-│   ├── js/     (auth.js, dashboard.js)
-│   ├── app.js
+│   ├── css/style.css
+│   ├── js/ (auth.js, dashboard.js, ai.js)
 │   ├── index.html
 │   └── dashboard.html
+├── api/index.js
 ├── .env
 └── package.json
 ```
 
-## Setup & Running
+## Setup
 
-1. **Install dependencies:**
+1. Install packages:
+
    ```bash
    npm install
    ```
 
-2. **Configure environment (`.env`):**
+2. Create a `.env` file in the project root:
+
    ```env
    MONGO_URI=mongodb://127.0.0.1:27017/smart-tracker
    PORT=5000
    EMAIL_USER=your_email@gmail.com
    EMAIL_PASS=your_gmail_app_password
+   OPENAI_API_KEY=your_openai_api_key
+   OPENAI_MODEL=gpt-6.2-astra
    ```
 
-3. **Start the server:**
+   Get an API key from https://platform.openai.com/api-keys. Never put this key in frontend JavaScript or commit your real key to GitHub. API usage may have a cost.
+
+3. Start the app:
+
    ```bash
    npm run dev
    ```
-   Open `http://localhost:5000` in your browser.
 
-## Available Scripts
+4. Open http://localhost:5000 and sign in. Open the Smart Finance AI section on the dashboard.
 
-- `npm start` — Run server with Node
-- `npm run dev` — Run server with Nodemon (auto-reload)
-
-## API Endpoints
+## AI API Endpoints
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | User login |
-| POST | `/api/auth/forgot-password` | Send 6-digit reset code to email |
-| POST | `/api/auth/reset-password` | Reset password using code |
-| GET / POST / DELETE | `/api/expenses` | Manage expenses |
-| GET / POST / PUT / DELETE | `/api/tasks` | Manage tasks |
+| POST | `/api/ai/chat` | Ask a question about your last six months of expenses |
+| GET | `/api/ai/insights` | Get AI observations and saving suggestions |
 
-## Future Improvements
+Both endpoints require the same `user-id` header used by the existing app. The backend only queries expenses matching that user ID.
 
-- JWT authentication instead of `user-id` header
-- Edit functionality for expenses & tasks
-- Date range filtering & budget alerts
-- Export expenses to CSV
+## Notes and Limitations
 
-## Troubleshooting
+- AI features require a valid OpenAI API key and an internet connection.
+- The AI receives expense titles, amounts, categories and dates from the user's recent expenses. Do not enter sensitive personal information in expense descriptions.
+- AI answers are suggestions, not professional financial advice. Check important numbers in the dashboard.
+- This project currently uses the existing user-id header authentication. That approach is not production-grade authentication; use signed sessions or JWTs before handling real financial data in a public production app.
+- AI requests can incur API charges. Keep an eye on usage and billing in your OpenAI account.
+- The app remains usable for normal expense and task tracking when the AI key is not configured; AI endpoints will show a setup message.
 
-- **MongoDB Error:** Check if MongoDB is running locally on port 27017.
-- **Email Reset Error:** Make sure `EMAIL_USER` and a Gmail App Password (`EMAIL_PASS`) are set in `.env`.
+## Existing Scripts
+
+- `npm start` — Start the server
+- `npm run dev` — Start with Nodemon
+- `npm test` — Run the project's existing syntax checks
