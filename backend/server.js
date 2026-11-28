@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const dns = require('dns');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
@@ -38,7 +39,17 @@ async function connectDatabase() {
         return;
     }
 
-    await mongoose.connect(process.env.MONGO_URI);
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+    } catch (error) {
+        // Fallback to public DNS if the local Windows/ISP DNS refuses SRV lookups.
+        if (!process.env.VERCEL && error.message && error.message.includes('querySrv ECONNREFUSED')) {
+            dns.setServers(['8.8.8.8', '1.1.1.1']);
+            await mongoose.connect(process.env.MONGO_URI);
+            return;
+        }
+        throw error;
+    }
 }
 
 async function startServer() {

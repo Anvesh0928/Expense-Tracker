@@ -54,7 +54,7 @@ smart-tracker/
    EMAIL_USER=your_email@gmail.com
    EMAIL_PASS=your_gmail_app_password
    OPENAI_API_KEY=your_openai_api_key
-   OPENAI_MODEL=gpt-6.2-astra
+   OPENAI_MODEL=gpt-4o-mini
    ```
 
    Get an API key from https://platform.openai.com/api-keys. Never put this key in frontend JavaScript or commit your real key to GitHub. API usage may have a cost.
@@ -84,6 +84,15 @@ Both endpoints require the same `user-id` header used by the existing app. The b
 - This project currently uses the existing user-id header authentication. That approach is not production-grade authentication; use signed sessions or JWTs before handling real financial data in a public production app.
 - AI requests can incur API charges. Keep an eye on usage and billing in your OpenAI account.
 - The app remains usable for normal expense and task tracking when the AI key is not configured; AI endpoints will show a setup message.
+
+## Vercel Deployment
+
+Required Environment Variables in **Vercel Project Settings -> Environment Variables**:
+
+- `MONGO_URI` — MongoDB Atlas connection string
+- `OPENAI_API_KEY` — Your OpenAI API key (server-side only; never expose in frontend code)
+- `OPENAI_MODEL` *(optional)* — Defaults to `gpt-4o-mini`
+- `EMAIL_USER` / `EMAIL_PASS` *(optional, for password reset emails)*
 
 ## Existing Scripts
 

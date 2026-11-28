@@ -100,6 +100,9 @@ function showDashboard() {
     dashboardContainer.classList.remove('hidden');
     userNameDisplay.textContent = currentUser.name;
     fetchData();
+    if (window.SmartFinanceAI) {
+        window.SmartFinanceAI.initForUser();
+    }
 }
 
 // --- Navigation ---
@@ -292,6 +295,9 @@ logoutBtn.addEventListener('click', (e) => {
     currentUser = null;
     localStorage.removeItem('userId');
     localStorage.removeItem('userName');
+    if (window.SmartFinanceAI) {
+        window.SmartFinanceAI.reset();
+    }
     showAuth();
 });
 

@@ -1,20 +1,37 @@
 // This file contains only the AI assistant code.
-// Keeping it separate makes the main dashboard.js easier for beginners to understand.
+// Keeping it separate makes the main dashboard scripts easier for beginners to understand.
 
 document.addEventListener('DOMContentLoaded', () => {
-    const userId = localStorage.getItem('userId');
-
-    // The dashboard already checks login, but this keeps this file safe on its own too.
-    if (!userId) {
-        return;
-    }
-
     const chatForm = document.getElementById('ai-chat-form');
     const chatInput = document.getElementById('ai-chat-input');
     const sendButton = document.getElementById('ai-send-button');
     const chatMessages = document.getElementById('ai-chat-messages');
     const insightsContent = document.getElementById('ai-insights-content');
     const refreshButton = document.getElementById('refresh-insights');
+
+    // Stop safely if the AI elements are not present on the current page.
+    if (!chatForm || !chatInput || !sendButton || !chatMessages || !insightsContent || !refreshButton) {
+        return;
+    }
+
+    const defaultGreeting = chatMessages.textContent.trim() ||
+        'Hi! Main aapke pichhle 6 months ke expenses ko samajhkar questions ka answer de sakta hoon. Kya jaan-na chahenge?';
+    const defaultInsightsText = 'Add expenses and select Refresh to get your first insights.';
+
+    // Read the current user ID each time so login/logout in SPA mode works without a reload.
+    function getUserId() {
+        return localStorage.getItem('userId');
+    }
+
+    // Parse JSON safely even if a server error returns plain text or HTML.
+    async function parseResponseJson(response) {
+        const text = await response.text();
+        try {
+            return text ? JSON.parse(text) : {};
+        } catch {
+            return { msg: 'Unexpected server response. Please try again.' };
+        }
+    }
 
     // Add a message using textContent so AI text is displayed safely as plain text.
     function addMessage(message, className) {
@@ -25,8 +42,22 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
+    // Clear previous user's chat and insights when someone logs out.
+    function resetAIView() {
+        chatMessages.innerHTML = '';
+        addMessage(defaultGreeting, 'ai-reply');
+        insightsContent.textContent = defaultInsightsText;
+        chatInput.value = '';
+    }
+
     // Send the question to our own backend. The OpenAI key never reaches this file.
     async function askAI(question) {
+        const userId = getUserId();
+        if (!userId) {
+            addMessage('Please sign in first to ask Smart Finance AI.', 'ai-reply');
+            return;
+        }
+
         addMessage(question, 'ai-question');
         sendButton.disabled = true;
         sendButton.textContent = 'Thinking...';
@@ -41,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify({ message: question })
             });
 
-            const data = await response.json();
+            const data = await parseResponseJson(response);
 
             if (!response.ok) {
                 throw new Error(data.msg || 'AI could not answer right now.');
@@ -70,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         askAI(question);
     });
 
-    // Example question buttons fill the chat input and send the question.
+    // Example question buttons send the preset question directly.
     document.querySelectorAll('.ai-suggestion').forEach((button) => {
         button.addEventListener('click', () => {
             const question = button.getAttribute('data-question');
@@ -83,6 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load the spending analysis separately from the chat.
     async function loadInsights() {
+        const userId = getUserId();
+        if (!userId) {
+            insightsContent.textContent = defaultInsightsText;
+            return;
+        }
+
         refreshButton.disabled = true;
         refreshButton.textContent = 'Loading...';
         insightsContent.textContent = 'Analysing your expenses...';
@@ -92,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'user-id': userId }
             });
 
-            const data = await response.json();
+            const data = await parseResponseJson(response);
 
             if (!response.ok) {
                 throw new Error(data.msg || 'Could not load insights.');
@@ -109,6 +146,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     refreshButton.addEventListener('click', loadInsights);
 
-    // Show insights when the dashboard opens.
-    loadInsights();
+    // Expose simple hooks so app.js can reset/load AI after SPA login or logout.
+    window.SmartFinanceAI = {
+        initForUser: () => {
+            resetAIView();
+            loadInsights();
+        },
+        reset: resetAIView,
+        loadInsights
+    };
+
+    // Show insights immediately if a user is already signed in (e.g. dashboard.html).
+    if (getUserId()) {
+        loadInsights();
+    }
 });

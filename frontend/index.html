@@ -162,6 +162,8 @@
                         Expenses</a>
                     <a href="#" class="nav-item" data-target="tasks-section"><i class="fa-solid fa-list-check"></i>
                         Tasks</a>
+                    <a href="#" class="nav-item" data-target="ai-section"><i class="fa-solid fa-robot"></i>
+                        Smart Finance AI</a>
                 </nav>
                 <div class="user-profile">
                     <div class="avatar"><i class="fa-solid fa-user"></i></div>
@@ -317,11 +319,56 @@
                             </ul>
                         </div>
                     </section>
+
+                    <!-- Smart Finance AI Section -->
+                    <section id="ai-section" class="dashboard-section hidden">
+                        <div class="ai-grid">
+                            <div class="glass-panel ai-card">
+                                <div class="ai-heading">
+                                    <div>
+                                        <h3><i class="fa-solid fa-robot"></i> Smart Finance AI</h3>
+                                        <p class="ai-subtitle">Ask questions about your own expense history.</p>
+                                    </div>
+                                    <span class="ai-label">AI Assistant</span>
+                                </div>
+
+                                <div class="ai-suggestions">
+                                    <button type="button" class="ai-suggestion" data-question="How much have I spent in each category?">Spending by category</button>
+                                    <button type="button" class="ai-suggestion" data-question="Give me practical ways to save money based on my expenses.">Saving suggestions</button>
+                                    <button type="button" class="ai-suggestion" data-question="What patterns do you notice in my recent expenses?">Spending patterns</button>
+                                </div>
+
+                                <div id="ai-chat-messages" class="ai-chat-messages" aria-live="polite">
+                                    <div class="ai-message ai-reply">Hi! Main aapke pichhle 6 months ke expenses ko samajhkar questions ka answer de sakta hoon. Kya jaan-na chahenge?</div>
+                                </div>
+
+                                <form id="ai-chat-form" class="ai-chat-form">
+                                    <input type="text" id="ai-chat-input" maxlength="1000" placeholder="Ask: Is month sabse zyada kharch kahan hua?" autocomplete="off" required>
+                                    <button type="submit" id="ai-send-button" class="btn btn-primary">Ask AI</button>
+                                </form>
+                                <p class="ai-note">AI answers can make mistakes. Please verify important financial decisions.</p>
+                            </div>
+
+                            <div class="glass-panel ai-insights-card">
+                                <div class="ai-heading">
+                                    <div>
+                                        <h3><i class="fa-solid fa-lightbulb"></i> AI Spending Insights</h3>
+                                        <p class="ai-subtitle">A quick look at your recent spending.</p>
+                                    </div>
+                                    <button type="button" id="refresh-insights" class="btn btn-secondary">Refresh</button>
+                                </div>
+                                <div id="ai-insights-content" class="ai-insights-content">
+                                    Add expenses and select Refresh to get your first insights.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </main>
         </div>
     </div>
     <script src="app.js"></script>
+    <script src="js/ai.js"></script>
 </body>
 
 </html>
