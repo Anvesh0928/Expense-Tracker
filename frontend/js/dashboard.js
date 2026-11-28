@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const renderChart = (expenses) => {
         const ctx = document.getElementById('expenseChart').getContext('2d');
         
-        const categories = ['Food', 'Travel', 'Shopping', 'Bills', 'Others'];
+        const categories = ['Food', 'Travel', 'Shopping', 'Bills', 'Others', 'Transport', 'Utilities', 'Entertainment', 'Other'];
         const data = categories.map(cat => {
             return expenses.filter(e => e.category === cat).reduce((sum, e) => sum + e.amount, 0);
         });
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 labels: categories,
                 datasets: [{
                     data: data,
-                    backgroundColor: ['#ff6384', '#36a2eb', '#cc65fe', '#ffce56', '#4bc0c0']
+                    backgroundColor: ['#ff6384', '#36a2eb', '#cc65fe', '#ffce56', '#4bc0c0', '#9966ff', '#7cba59', '#ff9f40', '#8b8b8b']
                 }]
             },
             options: { responsive: true, maintainAspectRatio: false }
